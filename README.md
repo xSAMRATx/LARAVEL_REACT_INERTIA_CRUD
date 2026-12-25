@@ -52,3 +52,19 @@ Open http://localhost:8000, register an account, then go to **/products**.
 ## Author
 
 **Md. Abdul Aziz Samrat** — [GitHub](https://github.com/xSAMRATx) · [LinkedIn](https://www.linkedin.com/in/md-abdul-aziz-samrat-797738206/)
+
+## Tests
+
+```bash
+php artisan test
+```
+
+Feature tests cover authentication, settings and the full product CRUD
+(guest redirect, list/create/edit pages, store/update/delete, validation).
+
+## CI
+
+CI is prepared in `docs/github-actions/` — see that folder's README to
+activate it. Note: the older `.github/workflows/` files target the
+`main`/`develop` branches, while this repo's default branch is `master`,
+so they never run; the prepared workflow targets `master`.

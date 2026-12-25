@@ -17,13 +17,13 @@ class ProductController extends Controller
         return Inertia::render('Products/Create');
     }
     public function store(Request $request){
-       $request->validate([
+       $validated = $request->validate([
         'name' => 'required|string|max:255',
-        'price' => 'required|numeric',
+        'price' => 'required|numeric|min:0',
         'description' => 'nullable|string'
        ]);
 
-       Product::create($request->all());
+       Product::create($validated);
        return redirect()->route('products.index')->with('message', 'Product created successfully');
 
     }
@@ -33,17 +33,13 @@ class ProductController extends Controller
     }
 
     public function update(Request $request, Product $product){
-        $request->validate([
+        $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'price' => 'required|numeric',
+            'price' => 'required|numeric|min:0',
             'description' => 'nullable|string'
         ]);
 
-        $product->update([
-            'name' => $request->input('name'),
-            'price' => $request->input('price'),
-            'description' => $request->input('description'),
-        ]);
+        $product->update($validated);
 
         return redirect()->route('products.index')->with('message', 'Product updated successfully');
 
